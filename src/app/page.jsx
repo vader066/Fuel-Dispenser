@@ -21,7 +21,7 @@ function Home() {
 		<div className="flex flex-col">
 			<Navbar />
 			<form onSubmit={submitForm}>
-				<main className="w-full bg-gradient-to-br from-blue-100/25 to-white pl-36 pr-5 pt-5 flex gap-20 min-h-[80vh]">
+				<main className="w-full bg-gradient-to-br from-blue-100/25 to-white p-10 md:pl-36 md:pr-5 md:pt-5 flex gap-20 min-h-[80vh] flex-col md:flex-row justify-center md:justify-normal">
 					<div className="flex-[1] bg-white shadow-xl shadow-slate-200 pt-16 flex flex-col p-6">
 						<p className="mb-8 text-xl">Payment Method</p>
 						<div className="flex justify-evenly h-20 w-full gap-8 mb-8 pr-8">
@@ -111,7 +111,7 @@ function Home() {
 							</p>
 						</div>
 					</div>
-					<div className="flex-[1] bg-white shadow-xl shadow-slate-200 pt-14 pl-10 pr-10">
+					<div className="flex-[1] bg-white shadow-xl shadow-slate-200 pt-14 pl-10 pr-10 pb-8">
 						<div className="flex flex-col mb-36">
 							<p className="text-xl mb-6 font-bold">Order Summary</p>
 							<input
