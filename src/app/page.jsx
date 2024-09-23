@@ -1,13 +1,26 @@
+"use client";
+
 import React from "react";
 import Navbar from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { FaDatabase } from "react-icons/fa";
+import { useState } from "react";
 
 function Home() {
+	// const [formData, setFormData] = useState({});
+
+	const submitForm = (e) => {
+		e.preventDefault();
+		const formData = new FormData(e.target);
+		const payload = Object.fromEntries(formData);
+
+		console.log(payload);
+	};
+
 	return (
 		<div className="flex flex-col">
 			<Navbar />
-			<form action="">
+			<form onSubmit={submitForm}>
 				<main className="w-full bg-gradient-to-br from-blue-100/25 to-white pl-36 pr-5 pt-5 flex gap-20 min-h-[80vh]">
 					<div className="flex-[1] bg-white shadow-xl shadow-slate-200 pt-16 flex flex-col p-6">
 						<p className="mb-8 text-xl">Payment Method</p>
@@ -15,7 +28,8 @@ function Home() {
 							<label className="relative flex-[1] bg-white shadow-sm">
 								<input
 									type="radio"
-									name="paymethod"   
+									name="paymethod"
+									value="mastercard"
 									className="peer opacity-0"
 								></input>
 								<div className="absolute -top-3 -right-3 h-8 w-8 rounded-full hidden peer-checked:block bg-blue-500"></div>
@@ -25,6 +39,7 @@ function Home() {
 								<input
 									type="radio"
 									name="paymethod"
+									value="visa"
 									className="peer opacity-0"
 								></input>
 								<div className="absolute -top-3 -right-3 h-8 w-8 rounded-full hidden peer-checked:block bg-blue-500"></div>
@@ -33,8 +48,9 @@ function Home() {
 							<label className="relative flex-[1] bg-white shadow-sm">
 								<input
 									type="radio"
-									className="peer opacity-0"
 									name="paymethod"
+									value="mtn"
+									className="peer opacity-0"
 								></input>
 								<div className="absolute -top-3 -right-3 h-8 w-8 rounded-full hidden peer-checked:block bg-blue-500"></div>
 								<div className="absolute inset-0 peer-checked:bg-blue-600/30"></div>
@@ -42,8 +58,9 @@ function Home() {
 							<label className="relative flex-[1] bg-white shadow-sm">
 								<input
 									type="radio"
-									className="peer opacity-0"
 									name="paymethod"
+									value="vodafone"
+									className="peer opacity-0"
 								></input>
 								<div className="absolute -top-3 -right-3 h-8 w-8 rounded-full hidden peer-checked:block bg-blue-500"></div>
 								<div className="absolute inset-0 peer-checked:bg-blue-600/30"></div>
@@ -52,7 +69,7 @@ function Home() {
 						<p className="mb-1">Cardholder name</p>
 						<input
 							type="text"
-							name="Cardholder"
+							name="cardholder"
 							className="w-[95%] h-20 mb-8 focus:outline-none border border-slate-800/30 pl-3"
 						></input>
 						<div className="flex gap-3 mb-8">
@@ -60,6 +77,7 @@ function Home() {
 								<p>Card Number</p>
 								<input
 									type="text"
+									name="card-number"
 									className="w-full h-20 mt-1 focus:outline-none border border-slate-800/30 pl-3"
 								/>
 							</div>
@@ -67,6 +85,7 @@ function Home() {
 								<p>Date</p>
 								<input
 									type="text"
+									name="date"
 									className="w-full h-20 mt-1 focus:outline-none border border-slate-800/30 pl-3"
 								/>
 							</div>
@@ -74,6 +93,7 @@ function Home() {
 								<p>CCV</p>
 								<input
 									type="text"
+									name="ccv"
 									className="w-full h-20 mt-1 focus:outline-none border border-slate-800/30 pl-3"
 								/>
 							</div>
@@ -101,6 +121,7 @@ function Home() {
 							/>
 							<input
 								type="text"
+								name="amount"
 								placeholder="Price per litres"
 								className=" text-md text-gray-400 focus:outline-none font-bold"
 							/>
