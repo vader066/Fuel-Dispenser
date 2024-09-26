@@ -29,7 +29,7 @@ function Home() {
 		formData.append("amount", amount);
 		const payload = Object.fromEntries(formData);
 
-		const response = await fetch("/handleform", {
+		const response = await fetch("/transactions/initialize", {
 			method: "POST",
 			// mode: "no-cors",
 			headers: {
