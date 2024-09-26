@@ -14,15 +14,15 @@ function TransactionResultPage({ searchParams }) {
 			<div className="flex flex-col w-[60%] h-[50%] shadow-xl justify-center items-center rounded-md bg-white">
 				{status === "success" ? (
 					<div className="flex flex-col justify-center items-center gap-5">
-						<FaCheckCircle className="inline text-7xl text-green-500" />
-						<p className="text-5xl text-green-500 font-bold">
+						<FaCheckCircle className="inline md:text-7xl text-4xl text-green-500" />
+						<p className="md:text-5xl text-3xl text-green-500 font-bold text-center">
 							Transaction Success!
 						</p>
 					</div>
 				) : (
 					<div className="flex flex-col justify-center items-center gap-5">
-						<FaTimesCircle className="inline text-7xl text-red-500" />
-						<p className="text-5xl text-red-500 font-bold">
+						<FaTimesCircle className="inline md:text-7xl text-4xl text-red-500" />
+						<p className="md:text-5xl text-3xl text-red-500 font-bold">
 							Transaction Failure!
 						</p>
 					</div>
