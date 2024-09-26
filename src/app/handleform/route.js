@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
+import { nanoid } from "nanoid";
 
-// const SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
-const SECRET_KEY = "sk_test_6a2cb43cd72c0e4f6cbc59158333b1a785780219";
+const SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
 
 export async function POST(req) {
 	try {
@@ -11,38 +11,64 @@ export async function POST(req) {
 			email: email,
 			amount: amount * 100,
 			currency: "GHS",
-			reference: "6576788990",
-			// callback_url: "",
-			channels: ["card", "ussd", "bank"],
+			reference: nanoid(15),
+			callback_url: "https://www.coolors.co",
+			channels: ["card", "ussd", "bank", "mobile_money"],
 		};
 
-		const response = await fetch(
-			"https://api.paystack.co/transaction/initialize",
-			{
-				method: "POST",
-				headers: {
-					Authorization: `Bearer ${SECRET_KEY}`,
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify(payload),
-			}
-		);
+		const res = await fetch("https://api.paystack.co/transaction/initialize", {
+			method: "POST",
+			headers: {
+				Authorization: `Bearer ${SECRET_KEY}`,
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify(payload),
+		});
 
-		if (!response.ok) {
+		if (!res.ok) {
 			throw new Error("Failed to send data to paystack api");
 		}
-
-		const pay_res = await response.json();
+		const pay_res = await res.json();
 		const redirect = pay_res.data.authorization_url;
-		console.log(redirect);
+		if (!URL.canParse(redirect)) {
+			throw new Error("Cannot parse url");
+		}
+		const url = new URL(redirect);
 
-		return NextResponse.json({
-			message: "Payment successfully Initiated",
-			data: pay_res,
-		});
+		const response = NextResponse.redirect(url);
+
+		response.headers.set("Access-Control-Allow-Origin", "*");
+		response.headers.set(
+			"Access-Control-Allow-Methods",
+			"GET, POST, PUT, DELETE, OPTIONS"
+		);
+		response.headers.set(
+			"Access-Control-Allow-Headers",
+			"Content-Type, Authorization"
+		);
+
+		console.log(response, SECRET_KEY);
+
+		return response;
 	} catch (error) {
 		return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
 	}
 }
 
 // +2348086526567;
+
+export async function OPTIONS() {
+	const response = NextResponse.json(null, { status: 200 });
+
+	response.headers.set("Access-Control-Allow-Origin", "*");
+	response.headers.set(
+		"Access-Control-Allow-Methods",
+		"GET, POST, PUT, DELETE, OPTIONS"
+	);
+	response.headers.set(
+		"Access-Control-Allow-Headers",
+		"Content-Type, Authorization"
+	); // Allowed headers
+
+	return response;
+}

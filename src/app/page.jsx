@@ -31,6 +31,7 @@ function Home() {
 
 		const response = await fetch("/handleform", {
 			method: "POST",
+			// mode: "no-cors",
 			headers: {
 				"content-Type": "application/json",
 			},
@@ -39,7 +40,7 @@ function Home() {
 
 		if (response.ok) {
 			const data = await response.json();
-			console.log(data.data);
+			console.log(data);
 		} else {
 			console.error("Error submitting form");
 		}
