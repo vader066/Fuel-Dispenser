@@ -7,10 +7,9 @@ export async function POST(req) {
 	try {
 		const body = await req.json();
 		const response = InitializePayment(body);
-		// console.log(payload.reference);
 		return response;
 	} catch (error) {
-		return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+		return NextResponse.json({ error: error.message }, { status: 400 });
 	}
 }
 
@@ -25,7 +24,7 @@ export async function OPTIONS() {
 	response.headers.set(
 		"Access-Control-Allow-Headers",
 		"Content-Type, Authorization"
-	); // Allowed headers
+	);
 
 	return response;
 }
@@ -37,7 +36,8 @@ async function InitializePayment(data) {
 		amount: amount * 100,
 		currency: "GHS",
 		reference: nanoid(15),
-		callback_url: "https://localhost:3000/transactions/verify",
+		// callback_url: "localhost:3000/transactions/verify",
+		callback_url: "www.coolors.co",
 		channels: ["card", "ussd", "bank", "mobile_money"],
 	};
 
@@ -60,17 +60,22 @@ async function InitializePayment(data) {
 	}
 	const url = new URL(redirect);
 
-	const response = NextResponse.redirect(url);
+	// const response = NextResponse.redirect(url);
 
-	response.headers.set("Access-Control-Allow-Origin", "*");
-	response.headers.set(
-		"Access-Control-Allow-Methods",
-		"GET, POST, PUT, DELETE, OPTIONS"
-	);
-	response.headers.set(
-		"Access-Control-Allow-Headers",
-		"Content-Type, Authorization"
-	);
+	// response.headers.set("Access-Control-Allow-Origin", "*");
+	// response.headers.set(
+	// 	"Access-Control-Allow-Methods",
+	// 	"GET, POST, PUT, DELETE, OPTIONS"
+	// );
+	// response.headers.set(
+	// 	"Access-Control-Allow-Headers",
+	// 	"Content-Type, Authorization"
+	// );
+
+	const response = NextResponse.json({
+		message: "Payment Initialized",
+		redirectUrl: url,
+	});
 
 	return response;
 }

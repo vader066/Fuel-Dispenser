@@ -7,10 +7,12 @@ export async function GET(req) {
 		const { searchParams } = new URL(req.url);
 		const reference = searchParams.get("trxref");
 		const url = `https://api.paystack.co/transaction/verify/${reference}`;
+		console.log(url);
 		const pay_res = await fetch(url, {
-			method: "POST",
+			method: "GET",
 			headers: {
-				Authorization: `Bearer ${SECRET_KEY}`,
+				Authorization: `Bearer sk_test_6a2cb43cd72c0e4f6cbc59158333b1a785780219`,
+				// Authorization: `Bearer ${SECRET_KEY}`,
 				"Content-Type": "application/json",
 			},
 		});
@@ -23,12 +25,12 @@ export async function GET(req) {
 		if (data.data.status != "success") {
 			// throw new Error("Transaction error from Paystack");
 			return NextResponse.redirect(
-				"https://localhost:3000/transaction-result?status=failure"
+				"localhost:3000/transaction-result?status=failure"
 			);
 		}
 
 		const response = NextResponse.redirect(
-			"https://localhost:3000/transaction-result?status=success"
+			"localhost:3000/transaction-result?status=success"
 		);
 
 		return response;

@@ -40,7 +40,11 @@ function Home() {
 
 		if (response.ok) {
 			const data = await response.json();
-			console.log(data);
+			if (data.redirectUrl) {
+				window.location.href = data.redirectUrl;
+			} else {
+				console.error("No redirect URL found");
+			}
 		} else {
 			console.error("Error submitting form");
 		}
