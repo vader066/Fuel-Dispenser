@@ -7,11 +7,26 @@ import { FaDatabase } from "react-icons/fa";
 import { useState } from "react";
 
 function Home() {
-	// const [formData, setFormData] = useState({});
+	const [isChecked, setIsChecked] = useState(false);
+	const [amount, setAmount] = useState(0);
+
+	const handleAmount = (e) => {
+		if (e.target.value < 0) {
+			setAmount("");
+		} else {
+			setAmount(e.target.value);
+		}
+	};
+
+	const handleChange = (event) => {
+		setIsChecked(event.target.checked);
+	};
 
 	const submitForm = async (e) => {
 		e.preventDefault();
 		const formData = new FormData(e.target);
+		formData.append("save", isChecked);
+		formData.append("amount", amount);
 		const payload = Object.fromEntries(formData);
 
 		const response = await fetch("/handleform", {
@@ -24,12 +39,10 @@ function Home() {
 
 		if (response.ok) {
 			const data = await response.json();
-			console.log(data.message);
+			console.log(data.data);
 		} else {
 			console.error("Error submitting form");
 		}
-
-		// console.log(payload);
 	};
 
 	return (
@@ -81,18 +94,20 @@ function Home() {
 								<div className="absolute inset-0 peer-checked:bg-blue-600/30"></div>
 							</label>
 						</div>
-						<p className="mb-1">Cardholder name</p>
+						<p className="mb-1">Email</p>
 						<input
-							type="text"
-							name="cardholder"
+							type="email"
+							name="email"
 							className="w-[95%] h-20 mb-8 focus:outline-none border border-slate-800/30 pl-3"
 						></input>
 						<div className="flex gap-3 mb-8">
 							<div className="flex-[2]">
-								<p>Card Number</p>
+								<p>Amount</p>
 								<input
-									type="text"
-									name="card-number"
+									type="number"
+									name="amount"
+									value={amount}
+									onChange={handleAmount}
 									className="w-full h-20 mt-1 focus:outline-none border border-slate-800/30 pl-3"
 								/>
 							</div>
@@ -120,7 +135,11 @@ function Home() {
 							</p>
 						</div>
 						<div className="flex gap-3 items-center">
-							<FaDatabase className="inline text-md" />
+							<input
+								type="checkbox"
+								checked={isChecked}
+								onChange={handleChange}
+							/>
 							<p className="text-md">
 								Save my payment details for future purchase
 							</p>
