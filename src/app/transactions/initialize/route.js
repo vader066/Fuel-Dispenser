@@ -35,9 +35,8 @@ async function InitializePayment(data) {
 		email: email,
 		amount: amount * 100,
 		currency: "GHS",
-		reference: nanoid(15),
-		// callback_url: "localhost:3000/transactions/verify",
-		callback_url: "www.coolors.co",
+		reference: nanoid(15), //generates a random 15 character string
+		callback_url: "https://localhost:3000/transactions/verify",
 		channels: ["card", "ussd", "bank", "mobile_money"],
 	};
 
@@ -54,28 +53,26 @@ async function InitializePayment(data) {
 		throw new Error("Failed to send data to paystack api");
 	}
 	const pay_res = await res.json();
-	const redirect = pay_res.data.authorization_url;
-	if (!URL.canParse(redirect)) {
+	const redirectUrl = pay_res.data.authorization_url;
+	if (!URL.canParse(redirectUrl)) {
 		throw new Error("Cannot parse url");
 	}
-	const url = new URL(redirect);
-
-	// const response = NextResponse.redirect(url);
-
-	// response.headers.set("Access-Control-Allow-Origin", "*");
-	// response.headers.set(
-	// 	"Access-Control-Allow-Methods",
-	// 	"GET, POST, PUT, DELETE, OPTIONS"
-	// );
-	// response.headers.set(
-	// 	"Access-Control-Allow-Headers",
-	// 	"Content-Type, Authorization"
-	// );
+	const url = new URL(redirectUrl);
 
 	const response = NextResponse.json({
 		message: "Payment Initialized",
-		redirectUrl: url,
+		redirectUrl: redirectUrl,
 	});
+
+	response.headers.set("Access-Control-Allow-Origin", "*");
+	response.headers.set(
+		"Access-Control-Allow-Methods",
+		"GET, POST, PUT, DELETE, OPTIONS"
+	);
+	response.headers.set(
+		"Access-Control-Allow-Headers",
+		"Content-Type, Authorization"
+	);
 
 	return response;
 }

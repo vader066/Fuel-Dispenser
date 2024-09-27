@@ -31,7 +31,7 @@ function Home() {
 
 		const response = await fetch("/transactions/initialize", {
 			method: "POST",
-			// mode: "no-cors",
+			mode: "no-cors",
 			headers: {
 				"content-Type": "application/json",
 			},
