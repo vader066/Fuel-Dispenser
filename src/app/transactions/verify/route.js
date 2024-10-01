@@ -11,7 +11,6 @@ export async function GET(req) {
 		const pay_res = await fetch(url, {
 			method: "GET",
 			headers: {
-				// Authorization: `Bearer sk_test_6a2cb43cd72c0e4f6cbc59158333b1a785780219`,
 				Authorization: `Bearer ${SECRET_KEY}`,
 				"Content-Type": "application/json",
 			},
