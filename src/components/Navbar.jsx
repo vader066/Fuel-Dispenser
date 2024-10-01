@@ -1,19 +1,67 @@
+"use client";
+
 import React from "react";
 
+import { FaCheck, FaTimes } from "react-icons/fa";
+
 function Navbar() {
+	const { searchParams, pathname } = new URL(window.location.href);
+	const page = searchParams.get("status");
+
+	function Paymentinactive() {
+		return (
+			<li className="h-3 w-3 rounded-full bg-blue-400 flex items-center justify-center">
+				<FaCheck className="inline text-[7px] text-blue-100" />
+			</li>
+		);
+	}
+
+	function VerificationInactive() {
+		return (
+			<li className="h-7 w-7 rounded-full bg-blue-100 flex items-center justify-center"></li>
+		);
+	}
+
+	function Success() {
+		return (
+			<li className="h-7 w-7 rounded-full bg-blue-400 flex items-center justify-center">
+				<FaCheck className="inline text-sm text-blue-50" />
+			</li>
+		);
+	}
+
+	function Failure() {
+		return (
+			<li className="h-7 w-7 rounded-full bg-red-100 flex items-center justify-center">
+				<FaTimes className="inline text-sm text-gray-700" />
+			</li>
+		);
+	}
+
 	return (
-		<div className="flex items-center pl-8 gap-10">
-			<div className="w-20 h-16 bg-blue-400"></div>
-			<ul className="flex w-full h-[6rem] bg-white items-center gap-3 text-slate-400">
-				<li>
-					<a>Add funds</a>
+		<div className="flex items-center justify-center w-full">
+			<ul className="relative flex w-64 h-[7rem] items-center justify-between">
+				<hr className="absolute w-full border-blue-500 -z-10" />
+				<li className="h-3 w-3 rounded-full bg-blue-400 flex items-center justify-center">
+					<FaCheck className="inline text-[7px] text-blue-100" />
 				</li>
-				<li>
-					<a>Checkout Details</a>
-				</li>
-				<li>
-					<a>Confirm your Order</a>
-				</li>
+				{pathname === "/" ? (
+					<li className="h-7 w-7 rounded-full bg-blue-400 flex items-center justify-center">
+						<FaCheck className="inline text-xs text-blue-100" />
+					</li>
+				) : (
+					<Paymentinactive />
+				)}
+
+				{pathname === "/transaction-result" ? (
+					page === "success" ? (
+						<Success />
+					) : (
+						<Failure />
+					)
+				) : (
+					<VerificationInactive />
+				)}
 			</ul>
 		</div>
 	);

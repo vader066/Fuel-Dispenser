@@ -57,7 +57,6 @@ async function InitializePayment(data) {
 	if (!URL.canParse(redirectUrl)) {
 		throw new Error("Cannot parse url");
 	}
-	const url = new URL(redirectUrl);
 
 	const response = NextResponse.json({
 		message: "Payment Initialized",

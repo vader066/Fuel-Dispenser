@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Raleway } from "next/font/google";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
 
 const raleway = Raleway({ subsets: ["latin"] });
@@ -14,9 +15,13 @@ export default function Layout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+
 	return (
 		<html lang="en">
-			<body className={raleway.className}>{children}</body>
+			<body className={raleway.className}>
+				<Navbar/>
+				{children}
+			</body>
 		</html>
 	);
 }
