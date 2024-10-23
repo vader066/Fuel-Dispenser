@@ -23,13 +23,13 @@ export async function GET(req) {
 
 		if (data.data.status != "success") {
 			return NextResponse.redirect(
-				"/transaction-result?status=failure"
+				`${DOMAIN}/transaction-result?status=failure`
 				// "localhost:3000/transaction-result?status=failure"
 			);
 		}
 
 		const response = NextResponse.redirect(
-			"/transaction-result?status=success"
+			`${DOMAIN}/transaction-result?status=success`
 		);
 
 		return response;
