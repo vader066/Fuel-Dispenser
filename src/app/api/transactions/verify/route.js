@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 const SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
+const DOMAIN = process.env.DOMAIN;
 
 export async function GET(req) {
 	try {
