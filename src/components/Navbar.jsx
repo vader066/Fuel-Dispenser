@@ -1,12 +1,18 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import { FaCheck, FaTimes } from "react-icons/fa";
 
 function Navbar() {
-	const { searchParams, pathname } = new URL(window.location.href);
-	const page = searchParams.get("status");
+	//to prevent window undefined on the server
+	const [page, setPage] = useState("");
+	const [pathname, setPathname] = useState("");
+	useEffect(() => {
+		const urlobj = new URL(window.location.href);
+		setPathname(urlobj.pathname);
+		setPage(urlobj.searchParams.get("status"));
+	}, []);
 
 	function Paymentinactive() {
 		return (
@@ -40,6 +46,7 @@ function Navbar() {
 
 	return (
 		<div className="flex items-center justify-center w-full">
+			{}
 			<ul className="relative flex w-64 h-[7rem] items-center justify-between">
 				<hr className="absolute w-full border-blue-500 -z-10" />
 				<li className="h-3 w-3 rounded-full bg-blue-400 flex items-center justify-center">

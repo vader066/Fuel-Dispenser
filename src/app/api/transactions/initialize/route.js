@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { nanoid } from "nanoid";
 
 const SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
+const CALLBACKURL = process.env.CALLBACKURL;
 
 export async function POST(req) {
 	try {
@@ -36,7 +37,7 @@ async function InitializePayment(data) {
 		amount: amount * 100,
 		currency: "GHS",
 		reference: nanoid(15), //generates a random 15 character string
-		callback_url: "https://localhost:3000/transactions/verify",
+		callback_url: CALLBACKURL,
 		channels: ["card", "ussd", "bank", "mobile_money"],
 	};
 

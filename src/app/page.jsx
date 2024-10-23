@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { useState } from "react";
 
 function Home() {
@@ -36,7 +35,7 @@ function Home() {
 			saveDetails: isChecked,
 		};
 
-		const response = await fetch("/transactions/initialize", {
+		const response = await fetch("/api/transactions/initialize", {
 			method: "POST",
 			mode: "no-cors",
 			headers: {

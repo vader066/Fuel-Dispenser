@@ -22,14 +22,14 @@ export async function GET(req) {
 		const data = await pay_res.json();
 
 		if (data.data.status != "success") {
-			// throw new Error("Transaction error from Paystack");
 			return NextResponse.redirect(
-				"localhost:3000/transaction-result?status=failure"
+				"/transaction-result?status=failure"
+				// "localhost:3000/transaction-result?status=failure"
 			);
 		}
 
 		const response = NextResponse.redirect(
-			"localhost:3000/transaction-result?status=success"
+			"/transaction-result?status=success"
 		);
 
 		return response;
