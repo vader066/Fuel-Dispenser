@@ -25,7 +25,6 @@ export async function GET(req) {
 		if (data.data.status != "success") {
 			return NextResponse.redirect(
 				`${DOMAIN}/transaction-result?status=failure`
-				// "localhost:3000/transaction-result?status=failure"
 			);
 		}
 
