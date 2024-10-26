@@ -50,10 +50,10 @@ export async function InitializePayment(data) {
 		body: JSON.stringify(payload),
 	});
 
-	if (!res.ok) {
-		throw new Error("Failed to send data to paystack api");
-	}
 	const pay_res = await res.json();
+	if (!pay_res.status) {
+		throw new Error(`Paystack sent error: ${pay_res.message}`);
+	}
 	const redirectUrl = pay_res.data.authorization_url;
 	if (!URL.canParse(redirectUrl)) {
 		throw new Error("Cannot parse url");

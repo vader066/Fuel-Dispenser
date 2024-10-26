@@ -22,7 +22,7 @@ function Page() {
 		try {
 			console.log(formData);
 			e.preventDefault();
-			const response = await fetch("/api/momo", {
+			const response = await fetch("/api/momo/create-charge", {
 				method: "POST",
 				mode: "no-cors",
 				headers: {
