@@ -43,6 +43,7 @@ export async function POST(req: NextRequest) {
 			message: pay_res.message, //Charge created
 			amount: pay_res.data.amount,
 			display_text: pay_res.data.display_text, //dial *110# for vodafone
+      prompt: pay_res.data.status, 
 		});
 
 		return response;
