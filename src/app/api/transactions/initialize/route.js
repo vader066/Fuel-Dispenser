@@ -32,7 +32,7 @@ export async function OPTIONS() {
 	return response;
 }
 
-export async function InitializePayment(data) {
+async function InitializePayment(data) {
 	const { email, amount } = data;
 	const payload = {
 		email: email,
