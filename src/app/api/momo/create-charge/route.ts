@@ -51,7 +51,6 @@ export async function POST(req: NextRequest) {
 		if (error instanceof Error) {
 			return NextResponse.json({
 				message: error.message,
-				envar: SECRET_KEY,
 			});
 		} else {
 			return NextResponse.json("Paystack API call went wrong: Unknown cause");
