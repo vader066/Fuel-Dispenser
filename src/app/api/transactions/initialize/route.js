@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { nanoid } from "nanoid";
+import env from "../../../../env";
 
-const SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
+
+const SECRET_KEY = env.paystack.api_secret
 const DOMAIN = process.env.DOMAIN;
 
 export async function POST(req) {
