@@ -1,7 +1,7 @@
 "use client";
 
 import React, { ChangeEvent, FormEvent, useState } from "react";
-import { MomoData } from "@/Types";
+import { MOMOAPIRESPONSE, MomoData, Provider} from "@/Types";
 import { RadioButton } from "@/components/ui/RadioButton";
 import { Input } from "@/components/ui/Input";
 
@@ -10,8 +10,10 @@ function Page() {
 		amount: 0,
 		email: "humphreydonkor066@gmail.com",
 		phonenumber: "",
-		provider: "mtn",
+		provider: Provider.mtn,
 	});
+
+  const [responsedata, setResponseData] = useState<MOMOAPIRESPONSE | undefined>(undefined)
 
 	function handleChange(e: ChangeEvent<HTMLInputElement>) {
 		const { name, value } = e.target;
@@ -35,7 +37,8 @@ function Page() {
 				throw new Error("Failed to submit form");
 			}
 
-			const data = await response.json();
+			const data: MOMOAPIRESPONSE = await response.json();
+      setResponseData(data)
 			console.log(data);
 		} catch (error) {
 			console.log(error);
@@ -44,6 +47,9 @@ function Page() {
 
 	return (
 		<div className="flex justify-center items-center w-full h-[100vh] font-serif">
+      {responsedata && 
+      (<div className="text-lg text-amber-950"> {responsedata.prompt} </div>)
+      }
 			<form
 				onSubmit={handleSubmit}
 				className="flex flex-col justify-center w-full p-16"
@@ -51,7 +57,7 @@ function Page() {
 				<div className="flex gap-6 mb-8">
 					<RadioButton
 						name="provider"
-						value="vod"
+						value={Provider.vod}
 						onChange={handleChange}
 						className="relative w-20 h-10 shadow-sm rounded-sm border bg-slate-50"
 					>
@@ -61,7 +67,7 @@ function Page() {
 					</RadioButton>
 					<RadioButton
 						name="provider"
-						value="mtn"
+						value = {Provider.mtn}
 						onChange={handleChange}
 						className="relative w-20 h-10 shadow-sm rounded-sm border bg-slate-50"
 					>
@@ -71,7 +77,7 @@ function Page() {
 					</RadioButton>
 					<RadioButton
 						name="provider"
-						value="tgo"
+						value={Provider.atl}
 						onChange={handleChange}
 						className="relative w-20 h-10 shadow-sm rounded-sm border bg-slate-50"
 					>
