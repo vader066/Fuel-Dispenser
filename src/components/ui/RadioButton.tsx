@@ -1,4 +1,4 @@
-import { InputProps } from "@/Types";
+import { InputProps, Provider } from "@/Types";
 
 export function RadioButton<T extends string | number>({
 	name,
@@ -6,7 +6,7 @@ export function RadioButton<T extends string | number>({
 	onChange,
 	className,
 	children,
-}: InputProps<T> & { children?: React.ReactNode }) {
+}: InputProps<Provider> & { children?: React.ReactNode }) {
 	return (
 		<label className={className}>
 			<input

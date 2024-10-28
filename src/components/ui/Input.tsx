@@ -1,6 +1,6 @@
 import { InputProps } from "@/Types";
 
-export function Input({ type, className, name, value, onChange }: InputProps) {
+export function Input({ type, className, name, value, onChange }: InputProps<string | number>) {
 	return (
 		<input
 			type={type}
