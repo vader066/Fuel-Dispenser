@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
 			testmomo = body.phonenumber;
 		}
 		const payload = {
-			amount: body.amount,
+			amount: body.amount * 100,
 			email: body.email,
 			currency: "GHS",
 			mobile_money: {
