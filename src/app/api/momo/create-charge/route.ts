@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
 
 		const pay_res: CHARGERESPONSE = await res.json();
 		if (!pay_res.status) {
-			throw new Error(`Paytack could not charge: ${pay_res.message}`);
+			throw new Error(`Paystack could not charge: ${pay_res.message}`);
 		}
 
 		const response = NextResponse.json({
