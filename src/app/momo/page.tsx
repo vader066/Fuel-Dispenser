@@ -38,20 +38,26 @@ function Page() {
 				body: JSON.stringify(formData),
 			});
 
+			// Error if failed to submit form
 			if (!response.ok) {
-				throw new Error("Failed to submit form");
+				throw new Error(
+					"Failed to submit form Or server did not provide response"
+				);
 			}
 
 			const data: MOMOAPIRESPONSE = await response.json();
 			setResponseData(data);
-			// if (data.prompt === "send_otp") {
-			if (true) {
+
+			//redirect to otp page
+			if (data.prompt === "send_otp") {
 				router.push(
 					`/momo/submit-otp?reference=${encodeURIComponent(data.reference)}`
 				);
-				//redirect to otp page
 			}
-			// setOpen(true);
+
+			if (data.prompt === "pay_offline") {
+				setOpen(true); //Show toaster
+			}
 			console.log(data);
 		} catch (error) {
 			console.log(error);
@@ -61,9 +67,6 @@ function Page() {
 	return (
 		<Toast.Provider duration={3000} swipeDirection="right">
 			<div className="flex justify-center items-center w-full h-[100vh] font-serif">
-				{/* {responsedata && (
-					<div className="text-lg text-amber-950"> {responsedata.prompt} </div>
-				)} */}
 				<form
 					onSubmit={handleSubmit}
 					className="flex flex-col justify-center w-full p-16"

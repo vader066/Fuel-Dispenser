@@ -13,6 +13,7 @@ export type OTPPayload = {
 
 function SubmitOTPContent() {
 	const [open, setOpen] = useState<boolean>(false);
+	const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 	const [otp, setotp] = useState<string>("");
 	const [apires, setApires] = useState<SOAPIResponse>({ message: "" });
 	const searchParams = useSearchParams();
@@ -26,7 +27,8 @@ function SubmitOTPContent() {
 			otp: otp,
 			reference: ref ? ref : "",
 		};
-		console.log(payload);
+		console.log("submitting...");
+		setIsSubmitting(true); //disable button
 		try {
 			const response = await fetch("/api/momo/submit-otp", {
 				method: "POST",
@@ -47,6 +49,8 @@ function SubmitOTPContent() {
 			setOpen(true);
 		} catch (error) {
 			console.log(error);
+		} finally {
+			setIsSubmitting(false);
 		}
 	};
 	return (
@@ -55,7 +59,7 @@ function SubmitOTPContent() {
 				<div className="text-2xl text-amber-900 font-bold">Enter OTP</div>
 				<form onSubmit={handleSubmit} className="flex flex-col gap-8">
 					<Input
-						type="number"
+						type="text"
 						name="amount"
 						value={otp}
 						onChange={handleChange}
@@ -63,9 +67,12 @@ function SubmitOTPContent() {
 					/>
 					<button
 						type="submit"
-						className="px-7 py-3 rounded-lg bg-black text-white"
+						className={`px-7 py-3 rounded-lg bg-black text-white ${
+							isSubmitting ? "opacity-70" : ""
+						}`}
+						disabled={isSubmitting}
 					>
-						Submit
+						{isSubmitting ? "Submitting..." : "Submit"}
 					</button>
 				</form>
 			</div>

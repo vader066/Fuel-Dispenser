@@ -21,23 +21,30 @@ export async function POST(req: NextRequest) {
 			body: JSON.stringify(payload),
 		});
 
+		// Error when request cannot be sent
+		if (!res.status) {
+			throw new Error("Error submitting OTP");
+		}
+
 		const pay_res: SubmitOTPResponse = await res.json();
 		let myapiresponse = "";
 
+		// Error Response when paystack rejects the request
 		if (!pay_res.status) {
-			throw new Error(pay_res.message);
+			const response: NextResponse<SOAPIResponse> = NextResponse.json({
+				message: `${pay_res.message}`,
+			});
+			return response;
 		}
 
-		// if(pay_res.data.status === "failed"){
-		//   myapiresponse = pay_res.data.message as string
-		// } else if (pay_res.data.status === "success"){
-		//   myapiresponse = pay_res.data.message as string
-		// }
+		// If Paystack accepts the request
 		myapiresponse = pay_res.data.message as string;
 
 		const response: NextResponse<SOAPIResponse> = NextResponse.json({
 			message: myapiresponse,
 		});
+
+		return response;
 	} catch (error) {
 		console.log(error);
 	}
