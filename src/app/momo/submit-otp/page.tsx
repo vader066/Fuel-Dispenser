@@ -4,7 +4,7 @@ import { ChangeEvent, FormEvent, useState, Suspense } from "react";
 import { SOAPIResponse } from "@/app/api/momo/submit-otp/route";
 import { Input } from "@/components/ui/Input";
 import * as Toast from "@radix-ui/react-toast";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export type OTPPayload = {
 	otp: string;
@@ -15,9 +15,10 @@ function SubmitOTPContent() {
 	const [open, setOpen] = useState<boolean>(false);
 	const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 	const [otp, setotp] = useState<string>("");
-	const [apires, setApires] = useState<SOAPIResponse>({
-		message: "OTP submitted",
-	});
+	const [apires, setApires] = useState(
+		"Complete the transaction on your mobile device by entering your PIN"
+	);
+	const router = useRouter();
 	const searchParams = useSearchParams();
 	const ref = searchParams.get("reference");
 	const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -47,12 +48,15 @@ function SubmitOTPContent() {
 
 			const res: SOAPIResponse = await response.json();
 			console.log(res);
-			setApires(res);
+			setApires(res.fullres.data.display_text);
 		} catch (error) {
 			console.log(error);
 		} finally {
 			setOpen(true);
 			setIsSubmitting(false);
+			setTimeout(() => {
+				router.push("/");
+			}, 3000);
 		}
 	};
 	return (
@@ -87,7 +91,7 @@ function SubmitOTPContent() {
 					Payment status:
 				</Toast.Title>
 				<Toast.Description className="font-sans text-amber-950">
-					{`${apires.message} Lol`}
+					{apires}
 				</Toast.Description>
 			</Toast.Root>
 			<Toast.ToastViewport className="fixed top-10 right-5 w-[30%] h-[150px] flex justify-end" />
