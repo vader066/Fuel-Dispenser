@@ -42,6 +42,8 @@ export async function POST(req: NextRequest) {
 
 		const response: NextResponse<SOAPIResponse> = NextResponse.json({
 			message: myapiresponse,
+			res: "OTP successfully submitted",
+			fullres: pay_res,
 		});
 
 		return response;
@@ -52,4 +54,6 @@ export async function POST(req: NextRequest) {
 
 export type SOAPIResponse = {
 	message: string;
+	res?: string;
+	fullres?: any;
 };
