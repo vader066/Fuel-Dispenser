@@ -15,11 +15,10 @@ export default function Layout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-
 	return (
 		<html lang="en">
 			<body className={raleway.className}>
-				<Navbar/>
+				<Navbar />
 				{children}
 			</body>
 		</html>
