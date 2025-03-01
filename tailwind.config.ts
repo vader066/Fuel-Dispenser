@@ -8,7 +8,14 @@ const config: Config = {
 	],
 	darkMode: "class",
 	theme: {
-		extend: {},
+		extend: {
+			colors: {
+				primary: "#1B1542",
+				secondary: "#FFFFFF1A",
+				tertiary: "#513EED",
+				accent: "#DFC6C6",
+			},
+		},
 	},
 	plugins: [],
 };

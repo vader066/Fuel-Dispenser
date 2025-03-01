@@ -1,18 +1,10 @@
 import { ChangeEventHandler } from "react";
 
 export enum Provider {
-  atl = "atl", 
-  vod = "vod", 
-  mtn = "mtn"
-} 
-
-export type InputProps<T> = {
-	type?: string;
-	className?: string;
-	name?: string;
-	value?: T;
-	onChange?: ChangeEventHandler<HTMLInputElement>;
-};
+	atl = "atl",
+	vod = "vod",
+	mtn = "mtn",
+}
 
 export type MomoData = {
 	amount: number;
@@ -33,13 +25,13 @@ export type CHARGERESPONSE = {
 };
 
 export type MOMOAPIRESPONSE = {
-  reference: string,
-  provider: string,
-  message: string, //Charge created
-  amount: string,
-  display_text: string, //dial *110# for vodafone
-  prompt: string, 
-}
+	reference: string;
+	provider: string;
+	message: string; //Charge created
+	amount: string;
+	display_text: string; //dial *110# for vodafone
+	prompt: string;
+};
 
 // export type WEBHOOKEVENT = {
 //   "event": "charge.success",

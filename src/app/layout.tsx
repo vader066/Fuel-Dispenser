@@ -17,10 +17,7 @@ export default function Layout({
 }>) {
 	return (
 		<html lang="en">
-			<body className={raleway.className}>
-				<Navbar />
-				{children}
-			</body>
+			<body className={raleway.className}>{children}</body>
 		</html>
 	);
 }

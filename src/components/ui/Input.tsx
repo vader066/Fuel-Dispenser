@@ -1,19 +1,12 @@
-import { InputProps } from "@/Types";
+import { InputHTMLAttributes } from "react";
 
-export function Input({
-	type,
-	className,
-	name,
-	value,
-	onChange,
-}: InputProps<string | number>) {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {}
+
+export function Input({ className, ...rest }: InputProps) {
 	return (
 		<input
-			type={type}
-			className={`${className}  bg-transparent focus:outline-none`}
-			name={name}
-			value={value}
-			onChange={onChange}
+			{...rest}
+			className={`${className} bg-transparent focus:outline-none`}
 		/>
 	);
 }

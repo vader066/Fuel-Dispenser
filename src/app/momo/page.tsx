@@ -3,8 +3,16 @@ import { useRouter } from "next/navigation";
 import React, { ChangeEvent, FormEvent, useState } from "react";
 import { MOMOAPIRESPONSE, MomoData, Provider } from "@/Types";
 import * as Toast from "@radix-ui/react-toast";
-import { RadioButton } from "@/components/ui/RadioButton";
 import { Input } from "@/components/ui/Input";
+import { FaArrowLeft } from "react-icons/fa";
+import { Wallet } from "@/components/icons/wallet";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
 
 function Page() {
 	const router = useRouter();
@@ -19,6 +27,7 @@ function Page() {
 		undefined
 	);
 	const [open, setOpen] = useState<boolean | undefined>(false);
+	const [step, setStep] = useState(1);
 
 	function handleChange(e: ChangeEvent<HTMLInputElement>) {
 		const { name, value } = e.target;
@@ -54,7 +63,7 @@ function Page() {
 					`/momo/submit-otp?reference=${encodeURIComponent(data.reference)}`
 				);
 			}
-
+			// notify user to enter Momo pin
 			if (data.prompt === "pay_offline") {
 				setOpen(true); //Show toaster
 			}
@@ -66,67 +75,82 @@ function Page() {
 
 	return (
 		<Toast.Provider duration={3000} swipeDirection="right">
-			<div className="flex justify-center items-center w-full h-[100vh] font-serif">
+			<div className="contents">
 				<form
 					onSubmit={handleSubmit}
-					className="flex flex-col justify-center w-full p-16"
+					className="flex flex-col bg-primary w-full h-screen p-6 pt-10 text-white"
 				>
-					<div className="flex gap-6 mb-8">
-						<RadioButton
-							name="provider"
-							value={Provider.vod}
-							onChange={handleChange}
-							className="relative w-20 h-10 shadow-sm rounded-sm border bg-slate-50"
-						>
-							<div className="absolute inset-0 peer-checked:bg-blue-400 text-center content-center">
-								Vodafone
-							</div>
-						</RadioButton>
-						<RadioButton
-							name="provider"
-							value={Provider.mtn}
-							onChange={handleChange}
-							className="relative w-20 h-10 shadow-sm rounded-sm border bg-slate-50"
-						>
-							<div className="absolute inset-0 peer-checked:bg-blue-400 text-center content-center">
-								MTN
-							</div>
-						</RadioButton>
-						<RadioButton
-							name="provider"
-							value={Provider.atl}
-							onChange={handleChange}
-							className="relative w-20 h-10 shadow-sm rounded-sm border bg-slate-50"
-						>
-							<div className="absolute inset-0 peer-checked:bg-blue-400 text-center content-center">
-								Tigo
-							</div>
-						</RadioButton>
+					<div className="flex-none">
+						<div className="relative flex justify-center items-center">
+							<button
+								disabled={step === 1}
+								className="absolute left-0 text-white disabled:opacity-15 hover:bg-secondary p-3 rounded-xl"
+								onClick={() => {
+									setStep((prev) => prev - 1);
+								}}
+							>
+								<FaArrowLeft />
+							</button>
+							<span>Make Payment</span>
+						</div>
 					</div>
-					<div className="flex flex-col gap-3 w-[90%] max-w-[50rem] h-full">
-						<p className="text-md ">Phone Number</p>
-						<Input
-							type="text"
-							name="phonenumber"
-							value={formData.phonenumber}
-							onChange={handleChange}
-							className="border w-[30rem] border-gray-200 bg-blue-200/10 rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-						/>
-						<p className="text-md ">Amount</p>
-						<Input
-							type="number"
-							name="amount"
-							value={formData.amount}
-							onChange={handleChange}
-							className="border w-[30rem] border-gray-200 bg-blue-200/10 rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-						/>
-						<button
-							type="submit"
-							className="p-5 w-[20rem] bg-blue-700 rounded-2xl"
-						>
-							{" "}
-							Submit{" "}
-						</button>
+					<div className="flex-1 pt-[40%] flex flex-col gap-7">
+						{step == 1 && (
+							<div className="contents">
+								<div className="bg-secondary w-full flex flex-col gap-3 p-3 rounded-2xl pb-28">
+									<div className="flex gap-3">
+										<span>
+											<Wallet />
+										</span>
+										<div className="flex flex-col">
+											<span>Mobile Money</span>
+											<span className="text-xs text-accent">
+												MTN Mobile Money, Telecel Cash
+											</span>
+										</div>
+									</div>
+									<div className="w-full space-y-1">
+										<label htmlFor="provider" className="text-sm">
+											Provider
+										</label>
+										<Select>
+											<SelectTrigger className="w-[180px]">
+												<SelectValue
+													placeholder="Select a Provider"
+													className="placeholder:text-accent text-xs"
+												/>
+											</SelectTrigger>
+											<SelectContent className="bg-white">
+												<SelectItem value="mtn">MTN</SelectItem>
+												<SelectItem value="voda">VODAFONE</SelectItem>
+											</SelectContent>
+										</Select>
+
+										<label htmlFor="phonenumber" className="text-sm">
+											Mobile Money Number
+										</label>
+										<Input
+											id="phonenumber"
+											type="text"
+											name="phonenumber"
+											value={formData.phonenumber}
+											onChange={handleChange}
+											placeholder="Enter your mobile money number"
+											className="border w-full border-gray-200 bg-blue-200/10 rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-xs placeholder:text-accent"
+										/>
+									</div>
+								</div>
+								<button
+									className="bg-tertiary rounded-xl w-full p-3"
+									onClick={() => setStep(2)}
+								>
+									Continue
+								</button>
+							</div>
+						)}
+						{step == 2 && (
+							<div className="items-center justify-center">Step 2</div>
+						)}
 					</div>
 				</form>
 			</div>
